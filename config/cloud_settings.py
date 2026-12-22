@@ -1,4 +1,5 @@
 import os
+import certifi
 import dj_database_url
 
 os.environ["NEXORA_DEBUG"] = "0"
@@ -24,9 +25,10 @@ DATABASES = {
     )
 }
 
-DATABASES["default"]["OPTIONS"].update({
+# Secure connection using trusted certificates
+DATABASES["default"].setdefault("OPTIONS", {}).update({
     "sslmode": "verify-full",
-    "sslrootcert": "system"
+    "sslrootcert": certifi.where()
 })
 
 # Serve CSS, JavaScript and other static files
